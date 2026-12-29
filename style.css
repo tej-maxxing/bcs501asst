@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;padding:32px 14px;background:#e9eaec;color:#222;font:16px/1.6 "Segoe UI",Helvetica,Arial,sans-serif}
+nav,main{max-width:760px;margin:auto}
+nav{display:flex;background:#111;padding:0 24px;border-radius:6px 6px 0 0}
+nav a{padding:14px 16px;color:#bbb;text-decoration:none;border-bottom:3px solid transparent}
+nav a.on,nav a:hover{color:#fff;border-bottom-color:#fff}
+main{background:#fff;padding:40px 7%;border:1px solid #d4d5d8}
+h1{font-size:2rem;margin:0 0 8px;line-height:1.25}
+h2,summary{font-size:1.15rem;font-weight:600;border-bottom:1px solid #ccc;padding-bottom:6px;margin-top:28px}
+summary{cursor:pointer}
+a{color:#111}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e4e6;vertical-align:top;overflow-wrap:anywhere}
+th{width:36%;font-weight:600;color:#555}
+.stamp{display:inline-block;margin-bottom:12px;background:#111;color:#fff;padding:3px 12px;border-radius:4px;font-size:.85rem}
+label{display:block;margin-top:16px;font-weight:600}
+input,select,textarea,button{width:100%;padding:10px;font:inherit;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222}
+button{margin-top:24px;background:#111;border-color:#111;color:#fff;cursor:pointer}
+button:hover{background:#333}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+.err{background:#f1f1f2;border-left:4px solid #111;padding:8px 12px}
