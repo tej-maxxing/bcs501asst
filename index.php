@@ -5,10 +5,11 @@
 <main>
 <h1>Registration form</h1>
 <?php
-$f = ['name'=>'Full name','email'=>'Email','phone'=>'Phone (10 digits)','course'=>'Course','about'=>'Why do you want to join?'];
+$f = ['name'=>'Full name','email'=>'Email','phone'=>'Phone (10 digits)','dob'=>'Date of birth','gender'=>'Gender','college'=>'College','course'=>'Course','semester'=>'Semester','city'=>'City','about'=>'Why do you want to join?'];
 $v = []; $errors = [];
 foreach ($f as $k=>$label) $v[$k] = is_string($_POST[$k] ?? null) ? trim($_POST[$k]) : '';
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+$options = ['gender'=>['Male','Female','Other'], 'course'=>['Web Development','Data Science','Cloud Computing'], 'semester'=>['1','2','3','4','5','6','7','8']];
 $sent = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($sent) {
     foreach ($v as $k=>$x) if ($x === '') $errors[] = "Fill in: {$f[$k]}";
@@ -28,10 +29,10 @@ if ($sent && !$errors): ?>
 <form method="post" id="reg" novalidate>
 <?php foreach ($f as $k=>$label): ?>
 <label for="<?= $k ?>"><?= e($label) ?></label>
-<?php if ($k === 'course'): ?><select id="course" name="course"><option value="">Choose a course</option>
-<?php foreach (['Web Development','Data Science','Cloud Computing'] as $c): ?><option <?= $v[$k]===$c?'selected':'' ?>><?= $c ?></option><?php endforeach; ?></select>
+<?php if (isset($options[$k])): ?><select id="<?= $k ?>" name="<?= $k ?>"><option value="">Choose one</option>
+<?php foreach ($options[$k] as $c): ?><option <?= $v[$k]===(string)$c?'selected':'' ?>><?= $c ?></option><?php endforeach; ?></select>
 <?php elseif ($k === 'about'): ?><textarea id="about" name="about" rows="3"><?= e($v[$k]) ?></textarea>
-<?php else: ?><input id="<?= $k ?>" name="<?= $k ?>" value="<?= e($v[$k]) ?>">
+<?php else: ?><input type="<?= $k === 'dob' ? 'date' : 'text' ?>" id="<?= $k ?>" name="<?= $k ?>" value="<?= e($v[$k]) ?>">
 <?php endif; endforeach; ?>
 <button>Submit application</button>
 </form>
